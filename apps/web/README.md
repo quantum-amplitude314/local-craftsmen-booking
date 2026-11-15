@@ -33,7 +33,7 @@ bun run --cwd apps/web preview   # OpenNext build + wrangler dev, http://localho
 
 ## Deploy
 
-Deploy the API first. `next build` fails on type errors, so run `bun run typecheck` before.
+Deploy the API first. `next build` fails on type errors, so run `bun run typegen && bun run typecheck` before.
 
 ```zsh
 bun run --cwd apps/web deploy
