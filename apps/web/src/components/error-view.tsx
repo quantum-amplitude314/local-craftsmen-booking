@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { PhotoHero } from "@/components/photo-hero";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { useClientErrorReport } from "@/lib/use-client-error-report";
 
 export function ErrorView({
   error,
@@ -14,6 +15,7 @@ export function ErrorView({
 }) {
   const t = useTranslations("errorPage");
   const { digest } = error;
+  useClientErrorReport(error);
 
   return (
     <main id="main-content" tabIndex={-1} className="dashboard-shell">

@@ -3,7 +3,8 @@
   "globalEnv": ["NODE_ENV"],
   "tasks": {
     "build": { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**", "!.next/cache/**"] },
-    "typecheck": { "dependsOn": ["^build"] },
+    "typegen": { "cache": false },
+    "typecheck": { "dependsOn": ["^build", "typegen"] },
     "test": { "dependsOn": ["^build", "^test"] },
     "dev": { "cache": false, "persistent": true },
     "preview": { "cache": false, "persistent": true }
