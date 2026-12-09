@@ -1,7 +1,7 @@
 # Web runbook
 
-Next.js on Cloudflare Workers (OpenNext). Commands run from the repo root. The API must be running
-in the same setup (see `apps/api/README.md`).
+Next.js on Cloudflare Workers (OpenNext). Commands run from the repo root. The API, kept in a
+private repository, must be running in the same setup.
 
 | Setup | Build time (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`) | Runtime settings | API |
 |---|---|---|---|
