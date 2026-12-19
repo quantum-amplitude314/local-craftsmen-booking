@@ -3,11 +3,11 @@
 Next.js on Cloudflare Workers (OpenNext). Commands run from the repo root. The API, kept in a
 private repository, must be running in the same setup.
 
-| Setup | Build time (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`) | Runtime settings | API |
-|---|---|---|---|
-| `dev` | `.env.development`, test key | `.env.development`, no wrangler | `dev`, HTTP to `API_URL` |
-| `preview` | `.env.preview`, real key | `wrangler.jsonc` `env.preview` | API `preview`, service binding |
-| `deploy` | `.env.production`, real key | `wrangler.jsonc` top level | deployed Worker, service binding |
+| Setup     | Build time (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`) | Runtime settings                | API                              |
+| --------- | --------------------------------------------- | ------------------------------- | -------------------------------- |
+| `dev`     | `.env.development`, test key                  | `.env.development`, no wrangler | `dev`, HTTP to `API_URL`         |
+| `preview` | `.env.preview`, real key                      | `wrangler.jsonc` `env.preview`  | API `preview`, service binding   |
+| `deploy`  | `.env.production`, real key                   | `wrangler.jsonc` top level      | deployed Worker, service binding |
 
 A build-time change needs a rebuild. Runtime values are validated by `src/lib/env.ts`.
 

@@ -4,7 +4,7 @@
   "tasks": {
     "build": { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**", "!.next/cache/**"] },
     "typegen": { "cache": false },
-    "typecheck": { "dependsOn": ["^build", "typegen"] },
+    "typecheck": { "dependsOn": ["^build"] },
     "test": { "dependsOn": ["^build", "^test"] },
     "dev": { "cache": false, "persistent": true },
     "preview": { "cache": false, "persistent": true }

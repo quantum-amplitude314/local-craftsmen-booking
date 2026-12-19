@@ -17,18 +17,18 @@ packages/config         shared tsconfig
 
 ## Architecture
 
-| Layer | Choice |
-|---|---|
-| Monorepo | Bun workspaces, Turbo, Biome, tsrs |
-| Web | Next.js App Router with Cache Components, React 19 with the React Compiler, shadcn/ui, Tailwind, next-intl (English default, Czech under `/cs`) |
-| Contract | oRPC contract in `packages/contracts` (Zod, REST routes), typed client in the web, no codegen |
-| API | Hono + oRPC OpenAPI handler |
-| Database | PostgreSQL 18, node-postgres (`pg`), Drizzle ORM and drizzle-kit migrations |
-| Auth | Better Auth: email and password, database sessions, roles `customer` / `craftsman` |
-| Bot protection | Turnstile on sign-in, registration and the contact form, verified by the API |
-| Mail | Resend, through the API |
-| Tests | Bun test (web logic; in the backend, schema and API integration against real PostgreSQL), Vitest for the Worker runtime |
-| Hosting | Two Cloudflare Workers: the web through OpenNext, the API reached only through the web's service binding |
+| Layer          | Choice                                                                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monorepo       | Bun workspaces, Turbo, Biome, tsrs                                                                                                              |
+| Web            | Next.js App Router with Cache Components, React 19 with the React Compiler, shadcn/ui, Tailwind, next-intl (English default, Czech under `/cs`) |
+| Contract       | oRPC contract in `packages/contracts` (Zod, REST routes), typed client in the web, no codegen                                                   |
+| API            | Hono + oRPC OpenAPI handler                                                                                                                     |
+| Database       | PostgreSQL 18, node-postgres (`pg`), Drizzle ORM and drizzle-kit migrations                                                                     |
+| Auth           | Better Auth: email and password, database sessions, roles `customer` / `craftsman`                                                              |
+| Bot protection | Turnstile on sign-in, registration and the contact form, verified by the API                                                                    |
+| Mail           | Resend, through the API                                                                                                                         |
+| Tests          | Bun test (web logic; in the backend, schema and API integration against real PostgreSQL), Vitest for the Worker runtime                         |
+| Hosting        | Two Cloudflare Workers: the web through OpenNext, the API reached only through the web's service binding                                        |
 
 ## Local setup
 
@@ -44,7 +44,8 @@ other setups: [Web runbook](apps/web/README.md).
 
 ```sh
 bun run dev
-bun run lint-fix
+bun run lint:fix
+bun run typegen    # after changing bindings or routes, and on a fresh checkout
 bun run typecheck
 bun run test
 bun run build      # web build and Worker dry run
