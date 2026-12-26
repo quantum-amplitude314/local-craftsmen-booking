@@ -31,7 +31,16 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   poweredByHeader: false,
-  experimental: { maxPostponedStateSize: "10mb" },
+  // No "This is NOT the Next.js you know" block in AGENTS.md; `next dev` removes an existing one.
+  agentRules: false,
+  experimental: {
+    // Security warnings only, in `next dev` and `next build`. Also writes a short block to AGENTS.md;
+    // setting this to false removes the warnings and the block.
+    agentUpgrade: "security",
+    // Should be off by default; set explicitly because some tools, such as create-next-app, turn it on.
+    agentFeedback: false,
+    maxPostponedStateSize: "10mb",
+  },
   headers: async () => [{ source: "/(.*)", headers: securityHeaders }],
   rewrites: async () => ({ beforeFiles: [], afterFiles: [unprefixedPathRewrite], fallback: [] }),
 };

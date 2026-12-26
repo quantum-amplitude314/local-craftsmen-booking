@@ -7,6 +7,8 @@
   "routes": [{ "pattern": "app.example.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
+  "minify": true,
+  "upload_source_maps": true,
   "vars": {
     "WRANGLER_BINDING": "on",
     "WEB_ORIGIN": "https://app.example.com"
