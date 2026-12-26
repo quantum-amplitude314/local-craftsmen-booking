@@ -1,6 +1,6 @@
 {
   // The version is a placeholder: `biome migrate --write` syncs it with the installed Biome.
-  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   // Ignored paths come from .gitignore, .git/info/exclude and .ignore.
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
